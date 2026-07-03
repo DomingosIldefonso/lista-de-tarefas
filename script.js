@@ -2,7 +2,8 @@ let listElement = document.querySelector('#app ul')
 let inputElement = document.querySelector('#app input')
 let buttonElement = document.querySelector('#app button')
 
-let tarefas = []
+//let tarefas = []
+let tarefas = JSON.parse(localStorage.getItem('@listaTarefas')) || [] // Converter de novo em lista ou array
 
 function renderTarefas() {
   listElement.innerHTML = ''
@@ -27,6 +28,8 @@ function renderTarefas() {
   })
 }
 
+renderTarefas()
+
 function adicionarTarefas() {
   if (inputElement.value === '') {
     alert('Digite alguma tarefa')
@@ -38,6 +41,7 @@ function adicionarTarefas() {
     inputElement.value = ''
 
     renderTarefas()
+    salvarDados()
   }
 }
 
@@ -46,4 +50,10 @@ buttonElement.onclick = adicionarTarefas
 function deletarTarefas(posicao) {
   tarefas.splice(posicao, 1)
   renderTarefas()
+  salvarDados()
+}
+
+// O localStorage não consegue guardar uma lista por isso a necessidade de tranformar em string
+function salvarDados() {
+  localStorage.setItem('@listaTarefas', JSON.stringify(tarefas))
 }
